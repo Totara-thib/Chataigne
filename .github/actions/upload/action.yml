@@ -22,14 +22,14 @@ runs:
       env:
         UPLOAD_FILE: ${{ inputs.pkg-name }}
     - if: github.repository_owner != 'benkuper'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v6.0.0
       with:
         name: ${{ steps.artifact.outputs.name }}
         path: ${{ inputs.pkg-name }}
         if-no-files-found: error
         retention-days: 30
     - if: github.repository_owner == 'benkuper'
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@v6.3.0
       with:
         python-version: '3.12'
     - if: github.repository_owner == 'benkuper'
