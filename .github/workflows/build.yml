@@ -1,5 +1,9 @@
 on: [push]
 
+# Uploads go through RELEASE_SFTP_CONFIG and artifacts, nothing here writes to the repository.
+permissions:
+  contents: read
+
 env:
   ProjectName: Chataigne
   PackagesVersion: 1.2.11
@@ -27,6 +31,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           submodules: 'recursive'
+          persist-credentials: false
 
       - name: Checkout JUCE
         uses: actions/checkout@v5
@@ -34,6 +39,7 @@ jobs:
           repository: benkuper/JUCE
           ref: develop-local
           path: JUCE
+          persist-credentials: false
 
       - name: Set Variables
         id: set_variables
@@ -205,6 +211,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           submodules: 'recursive'
+          persist-credentials: false
 
       - name: Checkout JUCE
         uses: actions/checkout@v5
@@ -212,6 +219,7 @@ jobs:
           repository: benkuper/JUCE
           ref: develop-local
           path: JUCE
+          persist-credentials: false
 
       - name: Set Suffix
         id: set_variables
@@ -352,6 +360,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           submodules: 'recursive'
+          persist-credentials: false
 
       - name: Checkout JUCE
         uses: actions/checkout@v5
@@ -359,6 +368,7 @@ jobs:
           repository: benkuper/JUCE
           ref: develop-local
           path: JUCE
+          persist-credentials: false
 
       - name: Set Suffix
         id: set_variables
@@ -676,6 +686,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           submodules: 'recursive'
+          persist-credentials: false
 
       - name: Checkout JUCE
         uses: actions/checkout@v5
@@ -683,6 +694,7 @@ jobs:
           repository: benkuper/JUCE
           ref: develop-local
           path: JUCE
+          persist-credentials: false
 
       - name: Key Raspberry Pi dependency cache
         id: rpi_apt_key
